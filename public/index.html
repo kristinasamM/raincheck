@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RainCheck — Will it rain tomorrow?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="rain-overlay" id="rainOverlay"></div>
+  <div class="noise-overlay"></div>
+
+  <header class="header">
+    <div class="logo"><span>☂</span> RainCheck</div>
+    <p class="tagline">Tomorrow's forecast, answered simply.</p>
+  </header>
+
+  <main class="main">
+    <section class="search-section">
+      <h1 class="hero-title">Will it <span class="accent">rain</span><br/>tomorrow?</h1>
+      <div class="search-wrapper">
+        <div class="search-box">
+          <input type="text" id="cityInput" class="search-input"
+            placeholder="Enter a city — Mumbai, London, Tokyo…"
+            autocomplete="off" spellcheck="false" />
+          <button class="search-btn" onclick="fetchWeather()">
+            <span>Check</span> <span class="btn-icon">→</span>
+          </button>
+        </div>
+        <p class="search-hint">Powered by OpenWeatherMap One Call API 3.0</p>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <div class="loading-state hidden" id="loadingState">
+      <div class="loader">
+        <div class="drop d1"></div>
+        <div class="drop d2"></div>
+        <div class="drop d3"></div>
+      </div>
+      <p class="loading-text">Consulting the clouds…</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-state hidden" id="errorState">
+      <div class="error-icon">⚡</div>
+      <p class="error-msg" id="errorMsg">Something went wrong.</p>
+      <button class="retry-btn" onclick="resetState()">Try again</button>
+    </div>
+
+    <!-- Results -->
+    <div class="results hidden" id="results">
+
+      <div class="answer-card" id="answerCard">
+        <div class="answer-top">
+          <div class="location-info">
+            <span>📍</span>
+            <span id="locationName">—</span>
+          </div>
+          <div class="current-pill"><span id="currentTemp">—</span>°C now</div>
+        </div>
+        <div class="answer-hero">
+          <div class="rain-icon-wrap">
+            <span class="rain-main-icon" id="rainMainIcon">🌧</span>
+          </div>
+          <div>
+            <h2 class="answer-verdict" id="answerVerdict">Loading…</h2>
+            <p class="answer-subtext" id="answerSubtext">Checking forecast data.</p>
+          </div>
+        </div>
+        <div class="pop-meter-wrap">
+          <div class="pop-labels">
+            <span>Chance of rain tomorrow</span>
+            <span class="pop-value" id="popValue">—%</span>
+          </div>
+          <div class="pop-track">
+            <div class="pop-fill" id="popFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">🌡</div><div class="stat-label">Tomorrow's Temp</div><div class="stat-value" id="tempRange">—</div></div>
+        <div class="stat-card"><div class="stat-icon">💧</div><div class="stat-label">Humidity</div><div class="stat-value" id="humidity">—</div></div>
+        <div class="stat-card"><div class="stat-icon">💨</div><div class="stat-label">Wind Speed</div><div class="stat-value" id="windSpeed">—</div></div>
+        <div class="stat-card"><div class="stat-icon">☀️</div><div class="stat-label">UV Index</div><div class="stat-value" id="uvIndex">—</div></div>
+        <div class="stat-card"><div class="stat-icon">🌂</div><div class="stat-label">Rain Volume</div><div class="stat-value" id="rainVolume">—</div></div>
+        <div class="stat-card"><div class="stat-icon">🌤</div><div class="stat-label">Condition</div><div class="stat-value" id="condition">—</div></div>
+      </div>
+
+      <div class="compare-row">
+        <div class="compare-card">
+          <div class="compare-label">Today</div>
+          <div class="compare-icon" id="todayIcon">🌤</div>
+          <div class="compare-temp" id="todayTemp">—</div>
+          <div class="compare-desc" id="todayDesc">—</div>
+          <div class="compare-pop" id="todayPop">—% rain</div>
+        </div>
+        <div class="compare-vs">vs</div>
+        <div class="compare-card tomorrow-card">
+          <div class="compare-label">Tomorrow</div>
+          <div class="compare-icon" id="tomorrowIcon">🌧</div>
+          <div class="compare-temp" id="tomorrowTemp">—</div>
+          <div class="compare-desc" id="tomorrowDesc">—</div>
+          <div class="compare-pop" id="tomorrowPop">—% rain</div>
+        </div>
+      </div>
+
+      <div class="summary-band">
+        <p class="summary-text" id="summaryText">—</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Built with <strong>Express.js</strong> + <strong>Axios</strong> · OpenWeatherMap One Call API 3.0</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
